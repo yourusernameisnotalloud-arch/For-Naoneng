@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Naoneng ❤️ Christmas & New Year Wishes</title>
+<style>
+  :root {
+    --cream: #FDF8F0;
+    --cream-dark: #F5EBD9;
+    --parchment-light: #FFFDF7;
+    --parchment: #FBF1DC;
+    --parchment-edge: #EAD4AC;
+    --red: #C82333;
+    --red-deep: #8B1522;
+    --gold: #D4AF37;
+    --gold-dark: #9E7B1C;
+    --gold-light: #F3E5AB;
+    --text: #3E2723;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: radial-gradient(circle at top, #FFFDF9 0%, var(--cream) 55%, var(--cream-dark) 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .ambient-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .floater {
+    position: absolute;
+    bottom: -30px;
+    animation: floatUp linear infinite;
+    opacity: 0.65;
+    user-select: none;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+    15% { opacity: 0.75; }
+    85% { opacity: 0.75; }
+    100% { transform: translateY(-110vh) rotate(360deg) scale(1.1); opacity: 0; }
+  }
+
+  .music-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid var(--gold);
+    color: var(--red-deep);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(139, 21, 34, 0.12);
+    backdrop-filter: blur(6px);
+  }
+
+  .container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 680px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .welcome-card {
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid var(--gold);
+    border-radius: 28px;
+    padding: 36px 24px;
+    box-shadow: 0 18px 45px rgba(139, 21, 34, 0.12);
+  }
+
+  .welcome-card.hidden {
+    display: none;
+  }
+
+  .title-script {
+    font-family: "Brush Script MT", "Apple Chancery", Georgia, cursive, serif;
+    font-style: italic;
+    font-size: clamp(2.1rem, 6.5vw, 3.3rem);
+    color: var(--red);
+    line-height: 1.25;
+    margin-bottom: 14px;
+  }
+
+  .subtitle {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #5D4037;
+    max-width: 460px;
+    margin: 0 auto 26px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    color: #fff;
+    border: 2px solid var(--gold-light);
+    padding: 15px 30px;
+    border-radius: 999px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(200, 35, 51, 0.3);
+  }
+
+  .stage {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .stage.active {
+    display: flex;
+    animation: fadeIn 0.8s ease forwards;
+  }
+
+  .progress-pill {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--gold);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--red-deep);
+    margin-bottom: 8px;
+  }
+
+  .string-wrapper {
+    position: relative;
+    width: 100%;
+    height: 175px;
+    margin: 4px 0 12px;
+    user-select: none;
+  }
+
+  svg#stringSvg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .red-string-glow {
+    fill: none;
+    stroke: rgba(200, 35, 51, 0.22);
+    stroke-width: 9;
+    stroke-linecap: round;
+  }
+
+  .red-string-path {
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+  }
+
+  .gift-node {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 20;
+  }
+
+  .gift-bounce {
+    width: 100%;
+    height: 100%;
+    animation: gentleBob 1.6s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @keyframes gentleBob {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-7px) scale(1.06); }
+  }
+
+  .tap-hint {
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--red-deep);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    border: 1px solid var(--gold-light);
+    animation: pulseHint 1.4s infinite;
+  }
+
+  @keyframes pulseHint {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.08); }
+  }
+
+  .scroll-container {
+    width: 100%;
+    max-width: 580px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .scroll-roller {
+    width: 104%;
+    height: 22px;
+    background: linear-gradient(180deg, #F7E7B4 0%, #D4AF37 45%, #8C6814 100%);
+    border-radius: 999px;
+    position: relative;
+    z-index: 5;
+    box-shadow: 0 5px 14px rgba(62, 39, 35, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .scroll-roller::before,
+  .scroll-roller::after {
+    content: "";
+    width: 18px;
+    height: 28px;
+    background: linear-gradient(180deg, #A31D2B 0%, #6D0E18 100%);
+    border: 2px solid var(--gold);
+    border-radius: 6px;
+  }
+
+  .scroll-roller::before { margin-left: -6px; }
+  .scroll-roller::after { margin-right: -6px; }
+
+  .scroll-paper {
+    width: 94%;
+    background: linear-gradient(180deg, var(--parchment-edge) 0%, var(--parchment-light) 12%, var(--parchment) 88%, var(--parchment-edge) 100%);
+    border-left: 2px solid #DFC18D;
+    border-right: 2px solid #DFC18D;
+    padding: 24px 20px;
+    box-shadow: 0 12px 28px rgba(62, 39, 35, 0.12);
+    transform-origin: top center;
+  }
+
+  .scroll-paper.unfurl {
+    animation: unfurlScroll 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes unfurlScroll {
+    0% { opacity: 0.35; transform: scaleY(0.72); }
+    100% { opacity: 1; transform: scaleY(1); }
+  }
+
+  .scroll-seal {
+    font-size: 1.35rem;
+    margin-bottom: 6px;
+    letter-spacing: 4px;
+  }
+
+  .wish-heading {
+    font-family: "Brush Script MT", "Apple Chancery", Georgia, cursive, serif;
+    font-style: italic;
+    font-size: 1.85rem;
+    color: var(--red);
+    margin-bottom: 10px;
+  }
+
+  .wish-text {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.02rem;
+    line-height: 1.75;
+    color: var(--text);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .next-btn {
+    margin-top: 20px;
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    border: 1.5px solid var(--gold-light);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.94rem;
+    cursor: pointer;
+  }
+
+  .scroll-paper.final-scroll {
+    background: linear-gradient(180deg, #F5DFAF 0%, #FFFDF8 14%, #FFF6E3 86%, #F5DFAF 100%);
+    box-shadow: inset 0 0 25px rgba(212, 175, 55, 0.3), 0 16px 38px rgba(200, 35, 51, 0.2);
+  }
+
+  .glow-hearts {
+    font-size: 1.75rem;
+    margin-bottom: 6px;
+    animation: heartBeat 1.3s infinite;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.18); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.14); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient-layer" id="ambientLayer"></div>
+
+<button class="music-btn" id="musicToggle" onclick="toggleMusic()">🎵 Music: Off</button>
+
+<div class="container">
+  <div class="welcome-card" id="welcomeScreen">
+    <div style="font-size: 2.2rem; margin-bottom: 8px;">🎄✨❤️</div>
+    <h1 class="title-script">A Little Christmas Surprise for My Love, Naoneng ❤️</h1>
+    <p class="subtitle">
+      Follow this little red string and unroll each golden scroll of wishes I made just for you, my sweetest Naoneng. 📜🎁
+    </p>
+    <button class="btn-primary" onclick="startJourney()">Click to Begin, My Love ❤️</button>
+  </div>
+
+  <div class="stage" id="journeyStage">
+    <div class="progress-pill" id="progressPill">Scroll 1 of 7 📜✨</div>
+
+    <div class="string-wrapper" id="stringWrapper">
+      <svg id="stringSvg" viewBox="0 0 600 180" preserveAspectRatio="none">
+        <path class="red-string-glow" d="M 30 90 C 120 15, 180 165, 270 90 C 360 15, 420 165, 510 90 C 550 55, 575 75, 580 90" />
+        <path id="redString" class="red-string-path" d="M 30 90 C 120 15, 180 165, 270 90 C 360 15, 420 165, 510 90 C 550 55, 575 75, 580 90" />
+      </svg>
+
+      <div class="gift-node" id="giftBox" onclick="unwrapGift()">
+        <div class="tap-hint" id="tapHint">Tap to Unroll Scroll 📜</div>
+        <div class="gift-bounce">
+          <svg width="60" height="60" viewBox="0 0 64 64">
+            <rect x="12" y="26" width="40" height="30" rx="4" fill="#C82333" stroke="#8B1522" stroke-width="1.5"/>
+            <rect x="9" y="19" width="46" height="9" rx="3" fill="#DC3545" stroke="#8B1522" stroke-width="1.5"/>
+            <rect x="28" y="19" width="8" height="37" fill="#F3E5AB"/>
+            <rect x="30" y="19" width="4" height="37" fill="#D4AF37"/>
+            <rect x="12" y="38" width="40" height="6" fill="#F3E5AB"/>
+            <rect x="12" y="40" width="40" height="2" fill="#D4AF37"/>
+            <path d="M32 19 C22 7, 13 15, 26 19 Z" fill="#D4AF37" stroke="#9E7B1C" stroke-width="1.2"/>
+            <path d="M32 19 C42 7, 51 15, 38 19 Z" fill="#D4AF37" stroke="#9E7B1C" stroke-width="1.2"/>
+            <circle cx="32" cy="19" r="3.5" fill="#F3E5AB" stroke="#9E7B1C" stroke-width="1.2"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-container">
+      <div class="scroll-roller"></div>
+      <div class="scroll-paper" id="scrollPaper">
+        <div class="scroll-seal" id="scrollSeal">🎄✨🎁</div>
+        <h2 class="wish-heading" id="wishHeading">A Scroll Awaits You, Naoneng...</h2>
+        <p class="wish-text" id="wishText">
+          Tap the little red gift box glowing on the string above to unroll your first Christmas scroll. 📜❤️
+        </p>
+        <button class="next-btn" id="nextBtn" style="display:none;" onclick="moveToNextStop()">Follow the String to Next Scroll ➡️</button>
+      </div>
+      <div class="scroll-roller"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const wishes = [
+    {
+      seal: "🎄🎅✨",
+      title: "Merry Christmas, My Love 🎄",
+      text: "Merry Christmas, my dearest Naoneng! 🎅✨ May this magical season wrap your heart in cozy warmth, sweet laughter, and pure festive joy. ❄️🕯️ Having you in my life makes every holiday brighter than a thousand Christmas lights. 🌟❤️"
+    },
+    {
+      seal: "🕊️🌸😊",
+      title: "Peace, Health & Your Smile ✨",
+      text: "My prayer for you, Naoneng, is endless peace of mind 🕊️, vibrant good health 🌿, and a happiness that never fades. ☀️ Your smile is my favorite sight in the whole world 😊💖, and I pray you always have countless reasons to keep smiling. 🌸✨"
+    },
+    {
+      seal: "🙏🌟🛡️",
+      title: "Blessings & Protection 🙏",
+      text: "May God surround you with His constant protection 🛡️, gentle guidance 🧭, and abundant blessings in everything you do. 🙏✨ Wherever your path leads, may grace, luck, and favor always follow your footsteps. 👣💫"
+    },
+    {
+      seal: "🌠🎆🦋",
+      title: "Dreams & New Beginnings 🌟",
+      text: "As a brand-new year approaches 🎆🥂, I wish for every dream held quietly in your heart to bloom into reality. 🌺🌠 May the coming year bring you exciting opportunities, proud achievements, and wonderful surprises! 🎁🦋"
+    },
+    {
+      seal: "🤍🕯️🌈",
+      title: "Strength & Comfort Always ❤️",
+      text: "Whenever life feels heavy or uncertain, remember you never walk alone, Naoneng. 🤝❤️ I pray you are always filled with unshakable strength 💪, hope 🌈, and faith 🕯️—and know that my arms will always be your safe haven. 🤗💞"
+    },
+    {
+      seal: "💑💍🌹",
+      title: "A Prayer for Our Love 💑",
+      text: "My sweetest prayer for us is a love that grows deeper, kinder, and stronger with every passing season. 🌹💑 May we always understand each other, cherish every moment together, and build a lifetime of unforgettable memories. 📸💖"
+    },
+    {
+      seal: "🎄❤️💋",
+      title: "Forever & Always Yours 💋",
+      text: "Merry Christmas and Happy New Year, my beautiful love, Naoneng. 🎄❤️✨ May God bless you with endless happiness 😊, good health 🌿, peace 🕊️, success 🌟, and beautiful moments in the coming year. May your smile never fade, your dreams come true 🌠, and our love continue to grow stronger with every passing day. 💞 You are my sweetest blessing, today and always. I love you endlessly. ❤️💋🥂",
+      isFinal: true
+    }
+  ];
+
+  const stopFractions = [0.06, 0.21, 0.36, 0.51, 0.66, 0.81, 0.96];
+  let currentIndex = 0;
+  let currentFraction = 0.02;
+  let isUnwrapped = false;
+  let isAnimatingMove = false;
+
+  const icons = ["❤️", "❄️", "✨", "🎄", "💖", "⭐"];
+  const ambientLayer = document.getElementById("ambientLayer");
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement("div");
+    el.className = "floater";
+    el.textContent = icons[i % icons.length];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (14 + Math.random() * 16) + "px";
+    el.style.animationDuration = (9 + Math.random() * 11) + "s";
+    el.style.animationDelay = (-Math.random() * 15) + "s";
+    ambientLayer.appendChild(el);
+  }
+
+  function placeGiftAtFraction(frac) {
+    const path = document.getElementById("redString");
+    const gift = document.getElementById("giftBox");
+    const totalLen = path.getTotalLength();
+    const pt = path.getPointAtLength(totalLen * frac);
+    gift.style.left = ((pt.x / 600) * 100) + "%";
+    gift.style.top = ((pt.y / 180) * 100) + "%";
+  }
+
+  function animateGiftTo(targetFrac, callback) {
+    isAnimatingMove = true;
+    const startFrac = currentFraction;
+    const duration = 950;
+    const startTime = performance.now();
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const t = Math.min(elapsed / duration, 1);
+      const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      currentFraction = startFrac + (targetFrac - startFrac) * ease;
+      placeGiftAtFraction(currentFraction);
+
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        isAnimatingMove = false;
+        if (callback) callback();
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function startJourney() {
+    document.getElementById("welcomeScreen").classList.add("hidden");
+    document.getElementById("journeyStage").classList.add("active");
+    startMusic();
+    placeGiftAtFraction(0.01);
+    animateGiftTo(stopFractions[0]);
+  }
+
+  function unwrapGift() {
+    if (isAnimatingMove || isUnwrapped) return;
+    isUnwrapped = true;
+    playChime();
+    burstSparkles();
+
+    const item = wishes[currentIndex];
+    const paper = document.getElementById("scrollPaper");
+    const seal = document.getElementById("scrollSeal");
+    const heading = document.getElementById("wishHeading");
+    const text = document.getElementById("wishText");
+    const nextBtn = document.getElementById("nextBtn");
+    const tapHint = document.getElementById("tapHint");
+
+    tapHint.style.display = "none";
+    paper.classList.remove("unfurl");
+    void paper.offsetWidth;
+    paper.classList.add("unfurl");
+
+    if (item.isFinal) {
+      paper.classList.add("final-scroll");
+      seal.innerHTML = `<div class="glow-hearts">❤️💖❤️</div>`;
+      heading.textContent = item.title;
+      text.textContent = item.text;
+      nextBtn.style.display = "none";
+      document.getElementById("progressPill").textContent = "Forever & Always, Naoneng ❤️📜";
+      for (let i = 0; i < 3; i++) setTimeout(burstSparkles, i * 400);
+    } else {
+      seal.textContent = item.seal;
+      heading.textContent = item.title;
+      text.textContent = item.text;
+      nextBtn.style.display = "inline-block";
+    }
+  }
+
+  function moveToNextStop() {
+    if (isAnimatingMove || currentIndex >= wishes.length - 1) return;
+    currentIndex++;
+    isUnwrapped = false;
+
+    const paper = document.getElementById("scrollPaper");
+    paper.classList.remove("unfurl");
+    void paper.offsetWidth;
+    paper.classList.add("unfurl");
+
+    document.getElementById("progressPill").textContent = `Scroll ${currentIndex + 1} of ${wishes.length} 📜✨`;
+    document.getElementById("nextBtn").style.display = "none";
+    document.getElementById("scrollSeal").textContent = "🎁✨";
+    document.getElementById("wishHeading").textContent = "Rolling Along the Red String...";
+    document.getElementById("wishText").textContent = "Follow the little gift box as it carries the next scroll to you, Naoneng... 🎁❤️";
+
+    animateGiftTo(stopFractions[currentIndex], () => {
+      document.getElementById("tapHint").style.display = "block";
+      document.getElementById("scrollSeal").textContent = "📜✨";
+      document.getElementById("wishHeading").textContent = `Scroll #${currentIndex + 1} Arrived!`;
+      document.getElementById("wishText").textContent = "Tap the red gift box above to unroll your next wish. ❤️";
+    });
+  }
+
+  function burstSparkles() {
+    const wrapper = document.getElementById("stringWrapper");
+    const gift = document.getElementById("giftBox");
+    const symbols = ["✨", "❤️", "🌟", "💖", "🎄"];
+    for (let i = 0; i < 10; i++) {
+      const s = document.createElement("div");
+      s.textContent = symbols[i % symbols.length];
+      s.style.position = "absolute";
+      s.style.left = gift.style.left;
+      s.style.top = gift.style.top;
+      s.style.fontSize = "16px";
+      s.style.pointerEvents = "none";
+      s.style.transition = "all 0.85s ease-out";
+      wrapper.appendChild(s);
+
+      const angle = (Math.PI * 2 * i) / 10;
+      const dist = 45 + Math.random() * 35;
+      requestAnimationFrame(() => {
+        s.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(0.4)`;
+        s.style.opacity = "0";
+      });
+      setTimeout(() => s.remove(), 900);
+    }
+  }
+
+  let audioCtx = null;
+  let musicPlaying = false;
+  let melodyTimer = null;
+
+  const melodyNotes = [
+    [392.00, 0.65], [440.00, 0.25], [392.00, 0.45], [329.63, 1.1],
+    [392.00, 0.65], [440.00, 0.25], [392.00, 0.45], [329.63, 1.1],
+    [587.33, 0.85], [587.33, 0.45], [493.88, 1.1],
+    [523.25, 0.85], [523.25, 0.45], [392.00, 1.1],
+    [440.00, 0.85], [440.00, 0.45], [523.25, 0.65], [493.88, 0.25], [440.00, 0.45],
+    [392.00, 0.65], [440.00, 0.25], [392.00, 0.45], [329.63, 1.2]
+  ];
+  let noteStep = 0;
+
+  function playMusicBoxNote(freq, dur) {
+    if (!audioCtx || !musicPlaying) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const overtone = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now);
+
+    overtone.type = "triangle";
+    overtone.frequency.setValueAtTime(freq * 2, now);
+
+    const overtoneGain = audioCtx.createGain();
+    overtoneGain.gain.setValueAtTime(0.03, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.11, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.6);
+
+    osc.connect(gain);
+    overtone.connect(overtoneGain);
+    overtoneGain.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(now);
+    overtone.start(now);
+    osc.stop(now + dur + 0.65);
+    overtone.stop(now + dur + 0.65);
+  }
+
+  function scheduleNextNote() {
+    if (!musicPlaying) return;
+    const [freq, dur] = melodyNotes[noteStep % melodyNotes.length];
+    playMusicBoxNote(freq, dur);
+    noteStep++;
+    melodyTimer = setTimeout(scheduleNextNote, dur * 1000);
+  }
+
+  function startMusic() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+    if (!musicPlaying) {
+      musicPlaying = true;
+      document.getElementById("musicToggle").textContent = "🎵 Music: On";
+      scheduleNextNote();
+    }
+  }
+
+  function toggleMusic() {
+    if (musicPlaying) {
+      musicPlaying = false;
+      clearTimeout(melodyTimer);
+      document.getElementById("musicToggle").textContent = "🎵 Music: Off";
+    } else {
+      startMusic();
+    }
+  }
+
+  function playChime() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    [523.25, 659.25, 783.99, 1046.50].forEach((f, idx) => {
+      setTimeout(() => playMusicBoxNote(f, 0.35), idx * 70);
+    });
+  }
+</script>
+
+</body>
+</html>
